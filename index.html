@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slymi91 – TikTok Livestream-Zeiten & Kalender</title>
+  <style>
+    :root {
+      --bg-fallback: #0b1018;
+      --card-bg: rgba(11, 16, 24, 0.82);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --tiktok-cyan: #25f4ee;
+      --tiktok-pink: #fe2c55;
+      --accent-gold: #f5b942;
+      --text-main: #f4f7fb;
+      --text-muted: #b0bfd1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-fallback);
+      /* Dein hochgeladenes Hintergrundbild */
+      background-image:
+        linear-gradient(160deg, rgba(7, 11, 18, 0.68), rgba(14, 10, 20, 0.78)),
+        url('./Slymi91_ETS2_Auflieger_4096x2048.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      padding: 28px 16px 60px;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 28px 20px;
+      margin-bottom: 24px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .platform-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(90deg, rgba(37, 244, 238, 0.2), rgba(254, 44, 85, 0.28));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .dot-cyan {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--tiktok-cyan);
+      box-shadow: 0 0 8px var(--tiktok-cyan);
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      margin-bottom: 8px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 620px;
+      margin: 0 auto 18px;
+      line-height: 1.5;
+    }
+
+    .tiktok-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: #ffffff;
+      background: linear-gradient(90deg, var(--tiktok-pink), #d81b43);
+      box-shadow: 0 8px 22px rgba(254, 44, 85, 0.35);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .tiktok-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .grid-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 22px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+    }
+
+    .panel h2 {
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .schedule-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .schedule-item.live-day {
+      border-left: 4px solid var(--tiktok-cyan);
+    }
+
+    .day-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .day-game {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .day-time {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--tiktok-cyan);
+      white-space: nowrap;
+    }
+
+    .day-time.off {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Kalender */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .cal-nav {
+      display: flex;
+      gap: 8px;
+    }
+
+    .cal-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cal-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .cal-weekdays,
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .cal-weekdays div {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 6px 0;
+    }
+
+    .cal-day {
+      aspect-ratio: 1 / 1;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .cal-day:hover:not(.empty) {
+      border-color: var(--tiktok-cyan);
+      background: rgba(37, 244, 238, 0.12);
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      border: none;
+      cursor: default;
+    }
+
+    .cal-day.today {
+      border-color: var(--accent-gold);
+      box-shadow: inset 0 0 0 1px var(--accent-gold);
+    }
+
+    .cal-day.has-stream::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--tiktok-pink);
+      margin-top: 3px;
+    }
+
+    .cal-day.selected {
+      background: rgba(254, 44, 85, 0.28);
+      border-color: var(--tiktok-pink);
+    }
+
+    .detail-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 4px solid var(--tiktok-pink);
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .detail-box strong {
+      color: var(--tiktok-cyan);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="platform-badge">
+        <span class="dot-cyan"></span>
+        Exklusiv auf TikTok Live
+      </div>
+      <h1>Slymi91 Livestream-Zeiten</h1>
+      <p class="subtitle">
+        Alle aktuellen Live-Termine und der Monatskalender auf einen Blick – gestreamt wird ausschließlich auf TikTok!
+      </p>
+      <a class="tiktok-btn" href="https://www.tiktok.com/@slymi91" target="_blank" rel="noopener noreferrer">
+        @slymi91 auf TikTok folgen
+      </a>
+    </header>
+
+    <div class="grid-layout">
+      <section class="panel">
+        <h2>Wochenplan</h2>
+        <div class="schedule-list" id="weeklySchedule"></div>
+      </section>
+
+      <section class="panel">
+        <div class="cal-header">
+          <h2 id="monthTitle" style="margin-bottom:0;">Kalender</h2>
+          <div class="cal-nav">
+            <button type="button" class="cal-btn" id="prevMonthBtn" aria-label="Vorheriger Monat">‹</button>
+            <button type="button" class="cal-btn" id="nextMonthBtn" aria-label="Nächster Monat">›</button>
+          </div>
+        </div>
+
+        <div class="cal-weekdays">
+          <div>Mo</div><div>Di</div><div>Mi</div><div>Do</div><div>Fr</div><div>Sa</div><div>So</div>
+        </div>
+        <div class="cal-days" id="calendarDays"></div>
+
+        <div class="detail-box" id="selectedDayInfo">
+          Klicke auf einen Tag im Kalender, um die genaue TikTok-Livestreamzeit zu sehen.
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      Slymi91 · Nur auf TikTok Live (@slymi91)
+    </footer>
+  </div>
+
+  <script>
+    const WEEKLY_STREAM_TIMES = {
+      1: { label: "Montag", time: "21:30 Uhr", game: "TikTok Live – Gaming Session" },
+      2: { label: "Dienstag", time: "Streamfrei", game: "Pause / Off-Day", off: true },
+      3: { label: "Mittwoch", time: "21:30 Uhr", game: "TikTok Live – Community Runde" },
+      4: { label: "Donnerstag", time: "Streamfrei", game: "Pause / Off-Day", off: true },
+      5: { label: "Freitag", time: "22:00 Uhr", game: "TikTok Live – Weekend Grind" },
+      6: { label: "Samstag", time: "22:00 Uhr", game: "TikTok Live – Spätschicht Gaming" },
+      0: { label: "Sonntag", time: "21:30 Uhr", game: "TikTok Live – Entspannter Abschluss" }
+    };
+
+    const MONTH_NAMES = [
+      "Januar", "Februar", "März", "April", "Mai", "Juni",
+      "Juli", "August", "September", "Oktober", "November", "Dezember"
+    ];
+
+    const weeklyScheduleEl = document.getElementById("weeklySchedule");
+    const monthTitleEl = document.getElementById("monthTitle");
+    const calendarDaysEl = document.getElementById("calendarDays");
+    const selectedDayInfoEl = document.getElementById("selectedDayInfo");
+
+    const now = new Date();
+    let currentYear = now.getFullYear();
+    let currentMonth = now.getMonth();
+    let selectedDateKey = null;
+
+    function renderWeeklySchedule() {
+      const order = [1, 2, 3, 4, 5, 6, 0];
+      weeklyScheduleEl.innerHTML = "";
+      order.forEach((dayIdx) => {
+        const entry = WEEKLY_STREAM_TIMES[dayIdx];
+        const row = document.createElement("div");
+        row.className = "schedule-item" + (entry.off ? "" : " live-day");
+        row.innerHTML = `
+          <div>
+            <div class="day-name">${entry.label}</div>
+            <div class="day-game">${entry.game}</div>
+          </div>
+          <div class="day-time ${entry.off ? "off" : ""}">${entry.time}</div>
+        `;
+        weeklyScheduleEl.appendChild(row);
+      });
+    }
+
+    function renderCalendar() {
+      monthTitleEl.textContent = `${MONTH_NAMES[currentMonth]} ${currentYear}`;
+      calendarDaysEl.innerHTML = "";
+
+      const firstDay = new Date(currentYear, currentMonth, 1);
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      const startWeekday = (firstDay.getDay() + 6) % 7;
+
+      for (let i = 0; i < startWeekday; i++) {
+        const empty = document.createElement("div");
+        empty.className = "cal-day empty";
+        calendarDaysEl.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateObj = new Date(currentYear, currentMonth, day);
+        const weekday = dateObj.getDay();
+        const streamInfo = WEEKLY_STREAM_TIMES[weekday];
+        const dateKey = `${currentYear}-${currentMonth}-${day}`;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cal-day";
+        btn.textContent = day;
+
+        const isToday =
+          day === now.getDate() &&
+          currentMonth === now.getMonth() &&
+          currentYear === now.getFullYear();
+
+        if (isToday) btn.classList.add("today");
+        if (!streamInfo.off) btn.classList.add("has-stream");
+        if (selectedDateKey === dateKey) btn.classList.add("selected");
+
+        btn.addEventListener("click", () => {
+          selectedDateKey = dateKey;
+          if (streamInfo.off) {
+            selectedDayInfoEl.innerHTML = `<strong>${day}. ${MONTH_NAMES[currentMonth]} ${currentYear}:</strong> Kein geplanter Livestream (Off-Day).`;
+          } else {
+            selectedDayInfoEl.innerHTML = `<strong>${day}. ${MONTH_NAMES[currentMonth]} ${currentYear}:</strong> TikTok Live ab <strong>${streamInfo.time}</strong> – ${streamInfo.game}.`;
+          }
+          renderCalendar();
+        });
+
+        calendarDaysEl.appendChild(btn);
+      }
+    }
+
+    document.getElementById("prevMonthBtn").addEventListener("click", () => {
+      currentMonth--;
+      if (currentMonth < 0) {
+        currentMonth = 11;
+        currentYear--;
+      }
+      renderCalendar();
+    });
+
+    document.getElementById("nextMonthBtn").addEventListener("click", () => {
+      currentMonth++;
+      if (currentMonth > 11) {
+        currentMonth = 0;
+        currentYear++;
+      }
+      renderCalendar();
+    });
+
+    renderWeeklySchedule();
+    renderCalendar();
+  </script>
+</body>
+</html>
